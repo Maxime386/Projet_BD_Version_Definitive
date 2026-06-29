@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Profil - Elite-Occaz-Drive</title>
+    <link rel="stylesheet" th:href="@{/Profil.css}">
+</head>
+<body>
+
+    <div class="profil-card">
+        <h1 data-key="titre">Mon Compte</h1>
+        <select name="language" id="select_language"> <!--button pour changer la langue-->
+            <option value="FR">FR</option>
+            <option value="EN">EN</option>
+        </select>
+
+        <div class="info-section">
+            <div class="info-line"><strong data-key="prenom">Prénom :</strong> <span th:text="${user.prenom}"></span></div>
+            <div class="info-line"><strong data-key="nom">Nom :</strong> <span th:text="${user.nom}"></span></div>
+            <div class="info-line"><strong data-key="email">Email :</strong> <span th:text="${user.email}"></span></div>
+            <div class="info-line"><strong data-key="cree">Créé le :</strong> <span th:text="${user.dateCreation != null ? user.dateCreation : 'Date inconnue'}"></span></div>
+        </div>
+
+        <div class="solde-box">
+            <p data-key="solde">Solde de votre compte</p>
+            <span th:text="${client != null ? client.soldeVirtuel + ' €' : '0.00 €'}">0.00 €</span>
+        </div>
+
+        <div class="info-section">
+            <h2 data-key="vehicules">Mes véhicules achetés</h2>
+            <div class="cars-list">
+                <div th:if="${user.achats == null || user.achats.isEmpty()}" data-key="aucunAchat">
+                    Aucun achat effectué pour le moment.
+                </div>
+                <ul th:unless="${user.achats == null || user.achats.isEmpty()}">
+                    <li th:each="voiture : ${user.achats}" th:text="${voiture}"></li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a th:href="@{/Catalogue}" class="btn-back" data-key="retour">← Retour au Catalogue</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 25px;">
+            <form th:action="@{/supprimer-compte}" method="post"
+                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer définitivement votre compte ? Cette action est irréversible.');">
+                <button type="submit"
+                        style="background-color:#b00020;color:#fff;border:none;padding:12px 20px;border-radius:8px;cursor:pointer;font-size:1rem;">
+                    Supprimer mon compte
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script th:src="@{/Profil.js}"></script>
+</body>
+</html>

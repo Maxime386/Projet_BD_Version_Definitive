@@ -1,0 +1,161 @@
+body {
+    /* background: linear-gradient(to right, rgba(255, 255, 255, 0.872),rgb(200,0,0)); /* Fond de plus en plus rouge a mesure qu'on va vers la droite */
+    background: linear-gradient(to right, white, #831536);
+}
+
+h1,h2 {
+    /* position:fixed; /* Position fixée */ /* Sinon ne disparait au scroll */
+    font-family:'Smooch Sans', sans-serif;
+    text-align: center; /* Centrer */
+    align-items: center; /* Centrer */
+    top : 25px; /* Fait un décallage vers le bas -> éloignement du dessus */
+    left: 350px; /* Fait un décallage vers la droite attention ! */
+    font-size: 2.3rem; /* Taile de la police */
+}
+/* On peut voir que j'ai dabord mis h1,h2 et j'ai over-write sur ce qui change pour éviter de remettre un bloc quasiment similaire */
+h2 {
+    font-size: 1.2em; /* Taille */
+    margin-top: 1px; /* Espace avec la composante du dessus donc la barre de recherche ici, --> séparation du voisin supérieur */
+}
+
+#alpha { /* Barre de recherche */
+    display:block;
+    width: 550px; /* Longueur barre de recherche */
+    height : 50px; /* Hauteur barre de recherche */
+    margin: 2px auto; /* Centrer automatiquement */
+    border-radius: 50px; /* Rendre ronde la barre */
+    border: 4px solid; /* Coté épais */  
+    outline: none; /*enlever la bordure jaune quand tu es sûr la barre de recherche*/
+}
+#alpha:hover { /* Agrandissement de la barre de recherche */
+    border-color: #831536;
+    outline: none;
+    /*width: 599px;*/
+}
+
+
+/* Allignage des éléments -> applique sur tous les carrés */
+.container {
+    display: flex; /* Active le mode flex-box */
+    flex-wrap: wrap;  /* Permet le retour à la ligne, sans cela tous est sur une ligne ! */
+    justify-content: center;  /* Centre les carrés */
+    gap: 25px; /* Ecart entre les carrés */
+    margin-top: 10px;        /* Espace sous la barre */
+
+    /* Quand on passe dessus il faut que du fou arrive et des infos apparaissent */
+    /* Voir .container:hover */
+}
+
+
+.box {
+    width: 300px; /* On définit une largeur fixe pour la carte */
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden; /* Empêche l'image de déborder */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.box img {
+    width: 100%;      /* L'image prend toute la largeur de la box (300px) */
+    height: 200px;    /* On force une hauteur pour l'uniformité */
+    object-fit: contain; /* ESSENTIEL : garde toute la voiture visible sans la couper */
+    background-color: #f9f9f9; /* Fond gris très clair pour adoucir le contour */
+    padding: 10px;    /* Donne de l'air autour de la voiture */
+}
+
+.box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.box-infos {
+    padding: 10px 14px 14px;
+}
+
+.box-infos h3 {
+    font-family: 'Smooch Sans', sans-serif;
+    font-size: 1.3rem;
+    margin: 0 0 4px;
+    color: #1a1a1a;
+}
+
+.annee-km {
+    font-family: 'Smooch Sans', sans-serif;
+    font-size: 0.95rem;
+    color: #777;
+    margin: 0 0 8px;
+}
+
+.prix {
+    font-family: 'Smooch Sans', sans-serif;
+    font-size: 1.1rem;
+    color: #831536;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Barre du dessus avec Garage et menu de connexion */
+
+.option a { /* Pour les boutons de connexions */
+    /* Placement général */
+    position:relative; /* Position que l'on peut adapter != fixed */
+    top : 10px; /* Fait un décallage vers le bas -> éloignement du dessus */
+    left: 850px; /* Eloignement du bord gauche */ 
+
+    /* Faire l'apparence du bouton */
+
+    padding : 2px; /* Espace entre les boutons */  
+    background-color: transparent;  /* Enlève le fond bleu */
+    border-radius: 8px;           /* Arrondit les coins */
+    color: black;             /* Couleur du texte */
+
+
+    text-decoration: none; /* Pas de soulignement (par défault car balise a en html) */
+    flex-direction: row;        /* Car c'est une flexbox et on choisit de les mettres en ligne pour les voir cote à cote */
+    justify-content: flex-end;  
+    outline: none; /* Enlève le contour bleu du lien du bouton (par défault) */
+    border: 1px solid transparent; /* Création d'une bordure invisible */
+}
+
+.option a:hover { /* Quand la souris passe dessus -> ce bout de code est pris */
+    background-color: rgba(255,255,255,0.3); /* Un petit peu de blanc dans la case mais très transparent */
+    border: 1px solid white;    /* Le contour apparait en blanc */
+}
+
+.option a:active { /* Quand on click sur un des boutons -> */
+    transform: scale(0.95); /* Réduction de la taille du bouton */
+}
+
+#logo { /* Bouton cliquable pour aller sur l'affiche du site web et des détails sur le Garage */
+    color:black;
+    text-decoration: none; /* Pas de soulignement (par défault car balise a en html) */
+    outline:none; /* Enlève le contour bleu du lien du bouton (par défault) */
+    font-size: large;
+    position:relative;
+    top:10px; /* Décallage du dessus */
+    left: 24px; /* Décallage de la gauche */
+}
+
+.btn-help {
+    position: fixed;
+    top: 100px; 
+    left: 20px;
+    background-color: #831536;
+    color: white;
+    border-radius: 50px;
+    padding: 10px 18px;
+    text-decoration: none;
+    font-family: 'Smooch Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.btn-help:hover {
+    background-color: #a01a42;
+}
+
+/* Fin du code pour les menus du dessus */

@@ -1,0 +1,303 @@
+/*  VARIABLES */
+:root {
+    --primary-red: #800020; /* Permet de réutiliser dans le code en donnant juste primary-red */
+    --text-dark: #1F2937;
+    --text-grey: #4B5563; 
+    --bg-light: #F9FAFB;
+    --card-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    --hover-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    --transition: all 0.2s ease-in-out;
+}
+
+/* RESET BASIQUE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+/* HEADER & DÉGRADÉ */
+.top-background {
+    /* Dégradé fluide du bordeaux vers le blanc (background) */
+    background: linear-gradient(180deg, var(--primary-red) 0%, #800020 40%, var(--bg-light) 100%);
+    padding-bottom: 5rem;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    color: white;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+}
+
+.logo {
+    text-align: center ;
+}
+
+
+
+
+.logo h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; /* Ajuste la taille selon tes préférences */
+    letter-spacing: 3px;
+    font-weight: normal; /* Bebas Neue est déjà grasse par défaut */
+}
+
+.logo span {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* RECHERCHE ET FILTRES */
+.search-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.search-bar {
+    width: 60%;
+    max-width: 800px;
+    display: flex;
+    background: white;
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+}
+
+.search-bar:focus-within {
+    box-shadow: 0 0 0 3px rgba(139, 10, 26, 0.3); /* Animation focus */
+}
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    color: var(--text-grey);
+}
+
+.search-icon {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.filters {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filters select {
+    padding: 0.5rem 2rem 0.5rem 1rem;
+    border-radius: 50px;
+    border: 1px solid white;
+    background-color: white;
+    color: var(--primary-red);
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    appearance: none; /* Retire la flèche native */
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%238B0A1A%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem top 50%;
+    background-size: 0.65rem auto;
+    transition: var(--transition);
+}
+
+.filters select:hover {
+    transform: translateY(-2px); /* Animation au survol */
+}
+
+/*  CONTENU PRINCIPAL  */
+.admin-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.list-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+    color: var(--primary-red);
+}
+
+.car-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/*  CARTE VÉHICULE  */
+.car-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 16px;
+    padding: 1rem;
+    gap: 1.5rem;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+}
+
+/* Animation au survol de la carte (effet "levitation" léger) */
+.car-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--hover-shadow);
+}
+
+.car-link {
+    display: flex;          /* Met l'image et le texte côte à côte */
+    align-items: center;    /* Centre les éléments verticalement */
+    gap: 1.5rem;            /* Ajoute un bel espace entre l'image et le texte */
+    flex: 1;                /* Demande au lien de prendre tout l'espace central disponible */
+    
+    text-decoration: none;  /* Enlève le soulignement par défaut */
+    color: inherit;         /* Garde la couleur du texte */
+    cursor: pointer;
+}
+
+.car-link:hover .car-title {
+    color: #7a0b1c; 
+}
+
+.custom-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-red); /* Colore la checkbox nativement */
+}
+
+.car-image img {
+    width: 140px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.car-info {
+    flex: 1; /* Prend l'espace restant */
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.car-title {
+    font-size: 1.1rem;
+    color: var(--primary-red);
+    font-weight: 600;
+}
+
+.car-price {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.car-details {
+    color: var(--text-grey);
+    font-size: 0.85rem;
+}
+
+/*  BOUTON D'ACTION (3 POINTS)  */
+.action-btn {
+    background: white;
+    border: 2px solid #fc8b8b; 
+    color: var(--primary-red);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+/* Animation au survol du bouton */
+.action-btn:hover {
+    background: #FEF2F2;
+    border-color: var(--primary-red);
+}
+
+/*  AJOUTS POUR LA GESTION CLIENTS ET NAVIGATION */
+
+/* Menu déroulant (Navbar) */
+.menu-container {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none; 
+    position: absolute;
+    background-color: white;
+    min-width: 220px;
+    box-shadow: var(--hover-shadow);
+    border-radius: 8px;
+    z-index: 100;
+    top: 100%;
+    left: 0;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+/* Afficher le menu au survol */
+.menu-container:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    color: var(--text-dark);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--bg-light);
+    color: var(--primary-red);
+}
+
+.client-avatar img {
+    width: 80px !important;
+    height: 80px !important;
+    border-radius: 50% !important;
+    margin-left: 10px;
+}

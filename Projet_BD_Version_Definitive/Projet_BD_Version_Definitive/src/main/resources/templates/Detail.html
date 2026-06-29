@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Elite Drive - ' + ${annonce.vehicule.modele}">Elite Drive</title>
+    <!-- th va directement mettre la bonne valeur du modèle de véhicule -->
+    <link rel="stylesheet" href="/Detail.css">
+</head>
+<body>
+
+    <!-- Comment th affiche le bon contenu ? 1) Cliquer sur la voiture, 2) lien /annonce/ID, 3) le controlleurAnnonce recois ID = 3, -->
+     <!-- 4) Fait un select toutes les infos pour l'ID = 3, 5) Envoie à détail.html et thymleaf se charge de les afficher pour l'utilisateur -->
+
+    <div class="top-background">
+        <div class="back-link-container">
+            <!-- Retour en arrière, retour à catalogue -->
+            <a th:href="@{/Catalogue}" class="back-link">&larr; Retour</a>
+        </div>
+    </div>
+
+    <main class="detail-container">
+        <div class="car-presentation">
+            <div class="image-wrapper">
+                <!--  Aller demander à th de chercher la photo du modèle concerné -->
+                <img th:src="@{/images/{nom}(nom=${annonce.photo})}" th:alt="${annonce.vehicule.modele}">
+            </div>
+            
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <span class="spec-label">Année</span>
+                    <!-- th -> année -->
+                    <span class="spec-value" th:text="${annonce.vehicule.annee}">2021</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Kilométrage</span>
+                    <!-- th -> killomètrage -->
+                    <span class="spec-value" th:text="${annonce.vehicule.kilometrage} + ' KM'">0 KM</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Carburant</span>
+                    <!-- th -> carburant (type de motorisation, pas l'id du moteur) -->
+                    <span class="spec-value" th:text="${annonce.vehicule.moteur.type_motorisation}">Essence</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="car-actions">
+            <!-- th -> nom voiture -->
+            <h1 class="car-title" th:text="${annonce.vehicule.modele}">Nom de la voiture</h1>
+            <!-- th -> prix -->
+            <p class="car-price" th:text="${annonce.prix_actuel} + '€'">0€</p>
+            <!-- Lieu ou dispo -->
+            <p class="car-location"><span class="pin-icon">&#128205;</span> Namur</p>
+
+            <!-- Statut de l'annonce : Disponible ou Vendu -->
+            <p class="car-status"
+               th:text="${annonce.statut}"
+               th:style="${annonce.statut == 'Vendu'} ? 'color:#b00020;font-weight:bold;' : 'color:green;font-weight:bold;'">
+               Disponible
+            </p>
+
+            <div class="action-buttons">
+               <!-- Bouton d'achat : visible uniquement si le véhicule est Disponible -->
+                <button th:if="${annonce.statut == 'Disponible'}"
+                        id="btn-acheter" class="btn primary-btn"
+                        th:data-id-annonce="${annonce.ID_annonce}"
+                        th:data-id-client="${session.userConnecte != null ? session.userConnecte.id : ''}">
+                    Acheter
+                </button>
+                <!-- Si déjà vendu : bouton désactivé -->
+                <button th:unless="${annonce.statut == 'Disponible'}"
+                        class="btn primary-btn" disabled
+                        style="background-color:#888;border-color:#888;color:#fff;cursor:not-allowed;">
+                    Véhicule vendu
+                </button>
+                <!-- Mettre au favoris pour plutard -->
+                <button class="btn secondary-btn">Ajouter aux favoris</button>
+            </div>
+        </div>
+    </main>
+    <script src="/Detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aide chat</title>
+    <link rel="stylesheet" href="/chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"> <!--pour l'icone du bouton envoie-->
+</head>
+<body>
+    <div class="container">
+        <div class="intro_bot">
+            <h1 data-key="title">Robert votre assistant</h1> <!--titre intro chat-->
+            <select name="language" id="select_language"> <!--bouton pour choisir la langue-->
+                <option value="FR">FR</option>
+                <option value="EN">EN</option>
+            </select>
+
+            <a th:href="@{/Catalogue}" class="btn-retour">← Catalogue</a>
+        </div>
+        
+        <div class="chat_window"></div> <!--contient les messages du chat et user-->
+        
+        <div class="message">
+            <!--l'input dans lequel l'user met son messageet le bouton send-->
+            <input type="text" data-key="placeholder" placeholder="Demande tout ce que tu veux à Robert..." id="input_message">
+            <button id="button_send">
+                <i class="fa-solid fa-paper-plane"></i> <!--icon du bouton envoyer-->
+            </button>
+        </div>
+        
+    </div>
+    <script src="chat.js"></script>
+</body>
+</html>

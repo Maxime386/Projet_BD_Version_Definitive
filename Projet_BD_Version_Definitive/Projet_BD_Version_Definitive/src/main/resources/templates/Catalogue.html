@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Smooch+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/Catalogue.css">
+</head>
+<body>
+    <header class="interface_sup">  
+        <div class="option">
+            
+            <div th:if="${session.userConnecte == null}" class="nav-group">
+                <a th:href="@{/login}">Se connecter</a>
+                <a th:href="@{/register}">Créer un compte</a>
+                <a th:href="@{/register}">Admin</a>
+            </div>
+
+            <div th:if="${session.userConnecte != null}" class="nav-group">
+                <a th:href="@{/profil}" 
+                   th:text="${session.userConnecte.prenom} + ' ' + ${session.userConnecte.nom}"
+                   class="user-name">
+                   Prénom Nom
+                </a>
+                
+                <a th:href="@{/logout}" class="nav-link">Se déconnecter</a>
+            </div>
+            
+        </div>
+    </header>
+
+   <a id="logo" href="/NotreLogo.html"> Notre garage </a>
+    <a th:href="@{/chat}" class="btn-help">❓ Help</a>
+    
+    <div class="recherche">
+        <h1><strong>Bienvenue chez Elite-Occaz-Drive !</strong></h1> 
+        <input id="alpha" type="search" placeholder="Entrez votre requète ici : Porsche 911 GT3 / 350 000"><br><br>
+        
+        <select id="filtre-marque">
+            <option value="">Toutes les marques</option>
+            <option value="Porsche">Porsche</option>
+            <option value="Ford">Ford</option>
+        </select>
+
+        <input type="number" id="filtre-prix-max" placeholder="Prix max">
+    </div>
+        
+    <h2> Résultat de votre recherche </h2>
+    
+    <div class="container" id="resultats">
+    <!-- Une seule ligne d'ouverture pour la box -->
+    <div th:each="uneAnnonce : ${annonces}" 
+        class="box" 
+        th:onclick="|window.location.href='/annonce/${uneAnnonce.ID_annonce}'|"
+        style="cursor: pointer;"> 
+
+        <div class="box-image">
+            <img th:src="@{/images/{nom}(nom=${uneAnnonce.photo})}" th:alt="${uneAnnonce.vehicule.modele}">
+        </div>
+        
+        <div class="box-infos">
+            <h3 th:text="${uneAnnonce.vehicule.modele}">Modèle</h3>
+            <p class="annee-km">
+                <span th:text="${uneAnnonce.vehicule.annee}">2016</span> •
+                <span th:text="${uneAnnonce.vehicule.kilometrage} + ' km'">45000 km</span>
+            </p>
+            <p class="prix" th:text="${uneAnnonce.prix_actuel} + ' €'">Prix</p>
+        </div>
+    </div>
+</div>
+
+    <script src="/recherche.js"></script>
+</body>
+</html>

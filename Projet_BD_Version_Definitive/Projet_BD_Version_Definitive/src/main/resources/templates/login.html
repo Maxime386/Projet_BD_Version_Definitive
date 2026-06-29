@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <title data-key="Title-website">Login</title>
+</head>
+
+<body>
+    <div class="container" id="container">
+        <div class="form-container sign-up">
+            <form th:action="@{/register}" method="post">
+                <h1 data-key="title-create">Create account</h1>
+                <div class="social-icons">
+                    <a href="#" class="icon"><i class="fa-brands fa-google-plus-g color-google"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f color-fb"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-github color-github"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in color-linkedin"></i></a>
+                </div>
+                <span data-key="commentaire1">use your email</span>
+                
+                <input type="email" name="email" placeholder="Email" data-key="placeholder-email" required>
+                <input type="password" name="password" placeholder="Password" data-key="placeholder-password" required>
+                <input type="text" name="nom" placeholder="Lastname" data-key="placeholder-name" required>
+                <input type="text" name="prenom" placeholder="Firstname" data-key="placeholder-firstname" required>
+                
+                <div>
+                    <select name="langue" id="EN-FR">
+                        <option value="EN">EN</option>
+                        <option value="FR">FR</option>
+                    </select>
+                </div>
+                <button type="submit" data-key="connexion">Create account</button>
+            </form>
+        </div>
+
+        <div class="form-container sign-in">
+            <form th:action="@{/login}" method="post">
+                <h1 data-key="title-user">User</h1>
+                <div class="social-icons">
+                    <a href="#" class="icon"><i class="fa-brands fa-google-plus-g color-google"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f color-fb"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-github color-github"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in color-linkedin"></i></a>
+                </div>
+                <span data-key="commentaire2">use your email password</span>
+                
+                <input type="email" name="email" placeholder="Email" data-key="placeholder-email" required>
+                <input type="password" name="password" placeholder="Password" data-key="placeholder-password" required>
+                
+                <button type="submit" data-key="Sign-in">Sign In</button>
+                
+                <div>
+                    <select name="langue" id="EN-FR2">
+                        <option value="EN">EN</option>
+                        <option value="FR">FR</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1 data-key="already-account">Already have an account?</h1>
+                    <p data-key="paragr">Enter your details to sign in</p>
+                    <button class="hidden" id="login" data-key="Sign-in">Sign In</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1 data-key="no-account">Don't have an account?</h1>
+                    <p data-key="paragr2">Create an account with your info</p>
+                    <button class="hidden" id="register" data-key="connexion">Create account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

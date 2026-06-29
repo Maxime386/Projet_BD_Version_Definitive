@@ -1,0 +1,31 @@
+body {
+    background-color:black;
+    background-repeat: no-repeat; /* Une fois la photo */
+    background-size: cover; /* Couvrir toutes la fenètre */
+    transition:background-color 0.4s ease;
+    margin : 0;
+    padding : 0;
+}
+h1 {
+    color: white;
+    size: 2rem;;
+}
+.logo {
+    display: flex; /* Active le mode flexblox tous les enfants se mettent cote à cote */
+    align-items: center; /* Centre verticallement */
+    justify-content: flex-start; /* Coller à gauche */
+    gap: 233px; /* Espace entre la photo et texte h1 */
+    margin-left: 40px;
+    margin-top: 40px;
+}
+
+
+
+.Affichage_text {
+    font-family: 'Arial Black', sans-serif;
+    color: white; 
+    font-size: 1.2 rem;
+    letter-spacing: 0;
+    max-width: 500px;
+    margin-right: 101px;
+}

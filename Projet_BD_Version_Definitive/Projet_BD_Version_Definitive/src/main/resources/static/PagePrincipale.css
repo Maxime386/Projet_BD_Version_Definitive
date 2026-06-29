@@ -1,0 +1,87 @@
+
+body {
+    
+    background-color: #5a0303; /* Fond du site web*/
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRejoyKBBsqCBStnG861Wx6bQZUvwA6rVzH1A&s"); 
+    /*background-image: url("https://img.freepik.com/photos-premium/papier-peint-voiture-sport-luxe-noir-fond-effet-lumiere-jaune-fantastique_698214-9848.jpg?w=360"); /* Fond or ici  <- */
+    margin : 0; /* on enlève marge par défault du navigateur */
+    font-family: 'Times New Roman', Times, serif; /* Police */
+    color: white; /* Texte en blanc */
+}
+
+h1 {
+    font-family: 'Smooch Sans', sans-serif;
+    position:fixed; /* Position fixée */
+    align-items: center;
+    text-align: center;
+    top : 50%; /* Fait un décallage vers le bas -> éloignement du dessus */
+    left : 50%; /* Fait un décallage pour que ce soit au millieu de la page et s'adapte à la taille de la fenètre */
+    font-size: 2.8rem; /* Taile de la police */
+
+    /* On combine X et Y dans un seul transform pour qu'ils fonctionnent ensemble */
+    /* Le premier parametre sur X pour centrer horizontalement */
+    /* Le second sur Y pour le descendre verticallement */
+    transform: translate(-50%, -292%);
+    /* S'addpte à la taille de la fenètre */
+    
+}
+
+h2 {
+    position:fixed; /* Position que l'on peut adapter != fixed */
+    align-items: center;
+    top : 100px; /* Fait un décallage vers le bas -> éloignement du dessus */
+    left: 370px; /* Fait un décallage vers la droite attention ! */
+    font-size: 1.5rem; /* Taile de la police */
+}
+
+.option a { /* Pour les boutons de connexions */
+    /* Placement général */
+    position:relative; /* Position que l'on peut adapter != fixed */
+    top : 10px; /* Fait un décallage vers le bas -> éloignement du dessus */
+    left: 850px; /* Eloignement du bord gauche */ 
+
+    /* Faire l'apparence du bouton */
+
+    padding : 2px; /* Espace entre les boutons */  
+    background-color: transparent;  /* Enlève le fond bleu */
+    border-radius: 8px;           /* Arrondit les coins */
+    color: black;             /* Couleur du texte */
+
+
+    text-decoration: none; /* Pas de soulignement (par défault car balise a en html) */
+    flex-direction: row;        /* Car c'est une flexbox et on choisit de les mettres en ligne pour les voir cote à cote */
+    justify-content: flex-end;  
+    outline: none; /* Enlève le contour bleu du lien du bouton (par défault) */
+    border: 1px solid transparent; /* Création d'une bordure invisible */
+}
+
+.option a:hover { /* Quand la souris passe dessus -> ce bout de code est pris */
+    background-color: rgba(255,255,255,0.3); /* Un petit peu de blanc dans la case mais très transparent */
+    border: 1px solid white;    /* Le contour apparait en blanc */
+}
+
+.option a:active { /* Quand on click sur un des boutons -> */
+    transform: scale(0.95); /* Réduction de la taille du bouton */
+}
+#alpha { /* Barre de recherche */
+    margin-bottom : 20px; /* Ecart avec ce qui est au dessus */
+    width: 599px; /* Longueur barre de recherche */
+    height : 50px; /* Hauteur barre de recherche */
+    align-items: center; /* Pour centrer la barre */
+    border-radius: 50px; /* Rendre ronde la barre */
+    border: 4px solid; /* Coté épais */  
+    position: fixed;      /* La position est fixée */
+    top: 120px;           /* Juste en dessous de h1 */
+    left: 350px;          /* Décallage égal à h1 du bord gauche */
+    transform: translateY(+240%); /* Applique une translation vertical de Y vers le bas x %, utile pour descendre la barre en mode position : fixed */
+
+}
+#logo { /* Bouton cliquable pour aller sur l'affiche du site web et des détails sur le Garage */
+    color:black;
+    text-decoration: none; /* Pas de soulignement (par défault car balise a en html) */
+    outline:none; /* Enlève le contour bleu du lien du bouton (par défault) */
+    font-size: large;
+    position:relative;
+    top:10px; /* Décallage du dessus */
+    left: 24px; /* Décallage de la gauche */
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Drive - Admin Panel</title>
+    <link rel="stylesheet" href="/style_admin.css">
+</head>
+<body>
+    
+    <div class="top-background">
+        
+        <header class="navbar">
+            <div class="menu-container">
+                <button class="icon-btn menu-btn" aria-label="Menu">&#9776;</button>
+                <div class="dropdown-menu">
+                    <a href="Prototype.html">🚗 Gestion des Voitures</a>
+                    <a href="clients.html">👥 Gestion des Clients </a>
+                </div>
+            </div>
+            
+            <div class="logo">
+                <h1>ELITE DRIVE</h1>
+                <span>Conduisez l'exception</span>
+            </div>
+            
+            <button class="icon-btn user-btn" aria-label="Profil">&#128100;</button>
+        </header>
+
+        <section class="search-section">
+            <div class="search-bar">
+                <input type="text" placeholder="ID interne: 2145783...">
+                <button class="search-icon" aria-label="Rechercher">&#128269;</button>
+            </div>
+
+            <div class="filters">
+                <select><option>Marque</option></select>
+                <select><option>Model</option></select>
+                <select><option>Statut</option></select>
+                <select><option>Date de cr.</option></select>
+                <select><option>Type</option></select>
+            </div>
+        </section>
+    </div>
+
+    <main class="admin-content">
+
+        <!-- Bouton dédié au service comptabilité : visible UNIQUEMENT pour gestion_financiere / super_admin -->
+        <div th:if="${peutVoirCompta}"
+             style="margin: 20px 0; padding: 18px 22px; border-radius: 12px;
+                    background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+            <div>
+                <div style="font-weight: bold; font-size: 1.1rem; color: #831536;">Service comptabilité</div>
+                <div style="color: #666; font-size: 0.9rem;">Rapport annuel des ventes (CA annuel + évolution mensuelle)</div>
+            </div>
+            <a href="/comptabilite"
+               style="display:inline-block; background:#831536; color:#fff; text-decoration:none;
+                      padding:14px 28px; border-radius:10px; font-weight:bold; font-size:1.05rem;
+                      white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.2);">
+                📊 Ouvrir le rapport de comptabilité
+            </a>
+        </div>
+
+        <div class="list-controls">
+            <input type="checkbox" id="selectAll" class="custom-checkbox">
+            <label for="selectAll" class="dropdown-arrow">&#9662;</label>
+        </div>
+
+        <div class="car-list">
+            
+            <article class="car-card">
+    <input type="checkbox" class="custom-checkbox car-select">
+    
+    <a href="voiture_detail.html" class="car-link">
+        <div class="car-image">
+            <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=300&q=80" alt="Lamborghini SVJ">
+        </div>
+        
+        <div class="car-info">
+            <h2 class="car-title">Lamborghini SVJ</h2>
+            <p class="car-price">2 900 000€</p>
+            <p class="car-details">2022 - Essence - Automatique</p>
+        </div>
+    </a>
+    <button class="action-btn" aria-label="Plus d'options">
+        &#8942;
+    </button>
+</article>
+
+<article class="car-card">
+    <input type="checkbox" class="custom-checkbox car-select">
+    
+    <a href="voiture_detail.html" class="car-link">
+        <div class="car-image">
+            <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=300&q=80" alt="Lamborghini SVJ">
+        </div>
+        
+        <div class="car-info">
+            <h2 class="car-title">Lamborghini SVJ</h2>
+            <p class="car-price">2 900 000€</p>
+            <p class="car-details">2022 - Essence - Automatique</p>
+        </div>
+    </a>
+    
+    <button class="action-btn" aria-label="Plus d'options">
+        &#8942;
+    </button>
+</article>
+
+
+        </div>
+    </main>
+    
+    <!-- Lien avec admin du JAVA (lien avec le Backend) -->
+
+    <script> // Du JS //
+    const API = "/api/admin"; // L'URL relative (fonctionne quel que soit l'hôte/port) //
+
+    // Quand la page charge, on va aller chercher les utilisateurs //
+    async function charger_users() { // La fonction attend la réponse pour continuer //
+        const response = await fetch(`${API}/users`); // Cela envoie GET/admin/user à Spring //
+        const users = await response.json(); // cela met la réponse en tableau //
+
+        const liste = document.querySelector(".car-list"); // Selectionne la div dans le html //
+        liste.innerHTML = ""; // vide la liste avant de remplir pour éviter les doublons //
+
+        users.forEach(user => { // Pour chaque utilisateur dans le tableau --> //
+            liste.innerHTML += `
+                <article class="car-card">
+                    <div class="car-info">
+                        <h2 class="car-title">${user.prenom} ${user.nom}</h2>
+                        <p class="car-details">${user.email}</p>
+                        <button onclick="crediter_wallet(${user.id}, 1000)">+1 000€</button>
+                        <button onclick="crediter_wallet(${user.id}, 10000)">+10 000€</button>
+                    </div>
+                </article>
+            `; // On injecte les vrais valeurs dans les ${} //
+        });
+    }
+    
+    
+    
+    // Créditer un user avec un montant fixe (1000 ou 10000) //
+    async function crediter_wallet(idUser, montant) { // reçoit l'id ET le montant du bouton cliqué //
+        const response = await fetch(`${API}/wallet/credit`, {
+            method: "POST", // POST car on envoie des données //
+            headers: { "Content-Type": "application/json" }, // on dit qu'on envoie du JSON //
+            body: JSON.stringify({ idUser: idUser, montant: montant }) // envoie l'id et le montant //
+        });
+        const resultat = await response.text(); // récupère le message retourné par Spring //
+        alert(resultat); // affiche "VALIDE : +1000€ crédités..." ou "ERREUR ..." //
+    }
+
+    document.addEventListener("DOMContentLoaded", charger_users); // lance charger_users() quand la page est chargée //
+
+    </script>
+    
+</body>
+</html>
+

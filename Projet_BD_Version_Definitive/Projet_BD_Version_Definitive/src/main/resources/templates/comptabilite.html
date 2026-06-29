@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Comptabilité - Elite Drive</title>
+    <link rel="stylesheet" href="/compta.css">
+</head>
+<body>
+    <header>
+        <h1>📊 Rapport annuel des ventes</h1>
+        <p>Espace comptabilité — Elite Drive</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Formulaire : l'utilisateur introduit une année -->
+        <form class="form-annee" th:action="@{/comptabilite}" method="get">
+            <label for="annee">Année :</label>
+            <input type="number" id="annee" name="annee" min="2000" max="2100"
+                   th:value="${annee}" placeholder="ex : 2016" required>
+            <button type="submit">Afficher le rapport</button>
+        </form>
+
+        <!-- Résultats : affichés seulement si une année a été calculée -->
+        <div th:if="${annee != null}">
+
+            <div class="ca-annuel">
+                <div class="label">Chiffre d'affaires annuel <span th:text="${annee}"></span></div>
+                <div class="montant" th:text="${caAnnuel} + ' €'">0 €</div>
+            </div>
+
+            <p class="info" th:if="${caAnnuel == 0}">
+                Aucune vente enregistrée pour l'année <span th:text="${annee}"></span>.
+            </p>
+
+            <h2 style="margin-top:30px;">Évolution mensuelle</h2>
+
+            <div class="liste-mois">
+                <!-- caMensuel = 12 valeurs ; stat.index donne le n° du mois (0 à 11) -->
+                <div class="ligne-mois" th:each="m,stat : ${caMensuel}">
+                    <span class="nom-mois" th:text="${nomsMois[stat.index]}">Mois</span>
+                    <span class="zone-barre">
+                        <span class="barre"
+                              th:style="'width:' + ${maxMensuel > 0 ? (m / maxMensuel * 100) : 0} + '%'"></span>
+                    </span>
+                    <span class="montant-mois" th:text="${m} + ' €'">0 €</span>
+                </div>
+            </div>
+        </div>
+
+        <a class="btn-back" th:href="@{/admin}">← Retour au panneau admin</a>
+    </div>
+</body>
+</html>

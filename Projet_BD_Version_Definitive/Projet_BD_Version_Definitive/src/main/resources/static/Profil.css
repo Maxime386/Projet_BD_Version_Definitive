@@ -1,0 +1,101 @@
+body {
+     background: linear-gradient(to right, #e2e2e2, #831536);
+    font-family: 'Smooch Sans', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.profil-card {
+    background: white;
+    width: 500px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+h1 {
+    color: #831536;
+    text-align: center;
+    border-bottom: 2px solid #831536;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.info-section {
+    margin-top: 20px;
+}
+
+.info-line {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.info-line strong {
+    color: #831536;
+    display: inline-block;
+    width: 130px;
+}
+
+.solde-box {
+    background-color: #fdf2f2;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin: 30px 0;
+    border: 1px solid #f5c6cb;
+}
+
+.solde-box p {
+    margin: 0;
+    font-size: 1rem;
+    color: #666;
+}
+
+.solde-box span {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #831536;
+}
+
+.cars-list {
+    background: #fafafa;
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.btn-back {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    color: #831536;
+    font-weight: bold;
+    margin-top: 25px;
+    font-size: 20px;
+}
+
+.btn-back:hover {
+    text-decoration: underline;
+    border-radius: 6px;
+}
+
+/*bouton FR/EN*/
+#select_language {
+    position: absolute;  
+    top: 15px;           
+    right: 15px;          
+    left: auto;          
+    padding: 7px;
+    border-radius: 5px;
+    border: 5px solid #831536;
+    background-color: white;
+    color: #831536;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+}

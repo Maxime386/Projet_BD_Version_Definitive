@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Drive - Lamborghini SVJ</title>
+    <link rel="stylesheet" href="style_detail.css">
+    
+</head>
+<body>
+
+    <div class="top-background">
+        <header class="navbar">
+            <div class="menu-container">
+                <button class="icon-btn menu-btn" aria-label="Menu">&#9776;</button>
+            </div>
+            
+            <div class="logo">
+                <h1>ELITE DRIVE</h1>
+                <span>Conduisez l'exception</span>
+            </div>
+            
+            <button class="icon-btn user-btn" aria-label="Profil">&#128100;</button>
+        </header>
+
+        <section class="search-section">
+            <div class="search-bar round-icon">
+                <button class="search-icon" aria-label="Rechercher">&#128269;</button>
+            </div>
+
+            <div class="filters pill-filters">
+                <select><option>Marque</option></select>
+                <select><option>Model</option></select>
+                <select><option>Budget</option></select>
+                <select><option>Carburant</option></select>
+                <select><option>Type</option></select>
+            </div>
+        </section>
+
+        <div class="back-link-container">
+            <a href="Prototype.html" class="back-link">&larr; Retour</a>
+        </div>
+    </div>
+
+    <main class="detail-container">
+        <div class="car-presentation">
+            <div class="image-wrapper">
+                <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=300&q=80" alt="Lamborghini Grise">
+            </div>
+            
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <span class="spec-label">Année</span>
+                    <span class="spec-value">2021</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Kilométrage</span>
+                    <span class="spec-value">5000 KM</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Vitesse</span>
+                    <span class="spec-value">Manuel</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Carburant</span>
+                    <span class="spec-value">Essence</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">0-100</span>
+                    <span class="spec-value">2,5s</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Torque</span>
+                    <span class="spec-value">450 NM</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="car-actions">
+            <h1 class="car-title">Lamborghini SVJ</h1>
+            <p class="car-price">220 000€</p>
+            <p class="car-location"><span class="pin-icon">&#128205;</span> Namur</p>
+
+            <div class="action-buttons">
+            <button id="btn-acheter" class="btn primary-btn" data-id-annonce="1">
+                Acheter
+            </button>
+            <button class="btn secondary-btn">Ajouter aux favoris</button>
+        </div>
+        </div>
+    </main>
+    <script src="script_detail.js"></script>
+</body>
+</html>

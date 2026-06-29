@@ -1,0 +1,6 @@
+# Bloquer le dossier de compilation Spring Boot
+**/target/
+**/.dist/
+
+# Bloquer les fichiers temporaires de VS Code
+**/.vscode/

@@ -1,0 +1,134 @@
+
+<!-- Pour afficher ls voitures MAIS PAS FONCTIONELLE -->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Drive - Admin Panel</title>
+    <link rel="stylesheet" href="/style_admin.css">
+</head>
+<body>
+    
+    <div class="top-background">
+        
+        <header class="navbar">
+            <div class="menu-container">
+                <button class="icon-btn menu-btn" aria-label="Menu">&#9776;</button>
+                <div class="dropdown-menu">
+                    <a href="Prototype.html">🚗 Gestion des Voitures</a>
+                    <a href="clients.html">👥 Gestion du Personnel</a>
+                </div>
+            </div>
+            
+            <div class="logo">
+                <h1>ELITE DRIVE</h1>
+                <span>Conduisez l'exception</span>
+            </div>
+            
+            <button class="icon-btn user-btn" aria-label="Profil">&#128100;</button>
+        </header>
+
+        <section class="search-section">
+            <div class="search-bar">
+                <input type="text" placeholder="ID interne: 2145783...">
+                <button class="search-icon" aria-label="Rechercher">&#128269;</button>
+            </div>
+
+            <div class="filters">
+                <select><option>Marque</option></select>
+                <select><option>Model</option></select>
+                <select><option>Statut</option></select>
+                <select><option>Date de cr.</option></select>
+                <select><option>Type</option></select>
+            </div>
+        </section>
+    </div>
+
+    <main class="admin-content">
+        
+        <div class="list-controls">
+            <input type="checkbox" id="selectAll" class="custom-checkbox">
+            <label for="selectAll" class="dropdown-arrow">&#9662;</label>
+        </div>
+
+        <div class="car-list">
+            
+            <article class="car-card">
+    <input type="checkbox" class="custom-checkbox car-select">
+    
+    <a href="voiture_detail.html" class="car-link">
+        <div class="car-image">
+            <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=300&q=80" alt="Lamborghini SVJ">
+        </div>
+        
+        <div class="car-info">
+            <h2 class="car-title">Lamborghini SVJ</h2>
+            <p class="car-price">2 900 000€</p>
+            <p class="car-details">2022 - Essence - Automatique</p>
+        </div>
+    </a>
+    <button class="action-btn" aria-label="Plus d'options">
+        &#8942;
+    </button>
+</article>
+
+<article class="car-card">
+    <input type="checkbox" class="custom-checkbox car-select">
+    
+    <a href="voiture_detail.html" class="car-link">
+        <div class="car-image">
+            <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=300&q=80" alt="Lamborghini SVJ">
+        </div>
+        
+        <div class="car-info">
+            <h2 class="car-title">Lamborghini SVJ</h2>
+            <p class="car-price">2 900 000€</p>
+            <p class="car-details">2022 - Essence - Automatique</p>
+        </div>
+    </a>
+    
+    <button class="action-btn" aria-label="Plus d'options">
+        &#8942;
+    </button>
+</article>
+
+
+        </div>
+    </main>
+    
+    <!-- Lien avec admin du JAVA (lien avec le Backend) -->
+
+    <script> // Du JS //
+        const API = "http://localhost:8080/api/admin";
+
+        async function charger_annonces() {
+            const response = await fetch(`${API}/annonces`);
+            const annonces = await response.json();
+
+            const liste = document.querySelector(".car-list");
+            liste.innerHTML = "";
+
+            annonces.forEach(annonce => {
+                liste.innerHTML += `
+                    <article class="car-card">
+                        <div class="car-image">
+                            <img src="${annonce.photo ?? '/img/default.jpg'}" alt="${annonce.vehicule?.modele}">
+                        </div>
+                        <div class="car-info">
+                            <h2 class="car-title">${annonce.vehicule?.marque?.nom_marque ?? ''} ${annonce.vehicule?.modele ?? ''}</h2>
+                            <p class="car-price">${annonce.prix_actuel.toLocaleString('fr-FR')}€</p>
+                            <p class="car-details">${annonce.vehicule?.annee ?? ''} - ${annonce.statut}</p>
+                        </div>
+                    </article>
+                `;
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", charger_annonces);
+    </script>
+    
+</body>
+</html>
+
